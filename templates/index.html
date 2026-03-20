@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fake Website Detector</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #0072ff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.safe {
+    background: #d4edda;
+    color: green;
+}
+
+.danger {
+    background: #f8d7da;
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔐 Fake Website Detector</h2>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Enter website URL" required>
+        <br>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if result %}
+        <div class="result {{ result.class }}">
+            <h3>{{ result.message }}</h3>
+            <p><b>Risk Score:</b> {{ result.score }}%</p>
+
+            <p><b>Reason:</b></p>
+            <ul>
+                {% for r in result.reasons %}
+                    <li>{{ r }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
